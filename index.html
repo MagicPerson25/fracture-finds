@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!--
   CHANGE LOG
+  2026-12-02  Colorblind + fovea pass: red/green mana colors split by lightness, ✦ on rare tags, site identity at the first fixation point, quieter active-tab style.
   2026-11-18  Clarity pass (Hit/Miss and False Alarm tests): plain headline, fan-site label, one main button, live example, clearer nav names, price source, meta tags.
   2026-11-11  Redesign: fractured character-art banner, Cinzel display type, glass entry cards.
   2026-11-11  User-research update: plain-English tag names, "why it's unusual" line, browse by deck theme, goal-based entry points.
@@ -31,7 +32,7 @@
   --accent:#5638C9; --accent-ink:#FFFFFF; --accent-soft:#E4DEFA;
   --novel:#B4570E; --novel-soft:#FBE9D8;
   --m-w:#F3EBC8; --m-w-ink:#3A3320; --m-u:#2F6BC0; --m-u-ink:#FFFFFF; --m-b:#2E2A33; --m-b-ink:#EDE8F2;
-  --m-r:#C8442B; --m-r-ink:#FFFFFF; --m-g:#2C7A47; --m-g-ink:#FFFFFF; --m-c:#B9B5C2; --m-c-ink:#24212E;
+  --m-r:#F2836A; --m-r-ink:#2A1410; --m-g:#1D5E34; --m-g-ink:#FFFFFF; --m-c:#B9B5C2; --m-c-ink:#24212E;
   --f-display:"Cinzel","Marcellus SC","Trajan Pro",Georgia,serif;
   --hero-bg:#0c0a14; --hero-ink:#f4f0ff; --hero-muted:#c9c2e6; --hero-glow:#9b82ff; --hero-gold:#e9c46a;
   --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
@@ -44,14 +45,14 @@
   :root:not([data-theme="light"]){
     --bg:#14131C; --surface:#1E1C2A; --surface-2:#282537; --ink:#ECEAF4; --muted:#A6A2BA; --line:#38344B;
     --accent:#A592FF; --accent-ink:#14131C; --accent-soft:#2E2750; --novel:#F0A766; --novel-soft:#3A2A1C;
-    --m-w:#E8DFB6; --m-u:#4D86D6; --m-b:#0B0A0F; --m-b-ink:#E6E0EE; --m-r:#DA5A40; --m-g:#3C9660; --m-c:#8F8A9C; --m-c-ink:#14131C;
+    --m-w:#E8DFB6; --m-u:#4D86D6; --m-b:#0B0A0F; --m-b-ink:#E6E0EE; --m-r:#F2836A; --m-g:#1D5E34; --m-c:#8F8A9C; --m-c-ink:#14131C;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#14131C; --surface:#1E1C2A; --surface-2:#282537; --ink:#ECEAF4; --muted:#A6A2BA; --line:#38344B;
   --accent:#A592FF; --accent-ink:#14131C; --accent-soft:#2E2750; --novel:#F0A766; --novel-soft:#3A2A1C;
-  --m-w:#E8DFB6; --m-u:#4D86D6; --m-b:#0B0A0F; --m-b-ink:#E6E0EE; --m-r:#DA5A40; --m-g:#3C9660; --m-c:#8F8A9C; --m-c-ink:#14131C;
+  --m-w:#E8DFB6; --m-u:#4D86D6; --m-b:#0B0A0F; --m-b-ink:#E6E0EE; --m-r:#F2836A; --m-g:#1D5E34; --m-c:#8F8A9C; --m-c-ink:#14131C;
   color-scheme:dark;
 }
 
@@ -74,7 +75,7 @@ a{color:var(--accent)}
 .nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
 .nav a{display:block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:500}
 .nav a:hover{color:var(--ink);background:var(--surface-2)}
-.nav a[aria-current="page"]{color:var(--accent-ink);background:var(--accent)}
+.nav a[aria-current="page"]{color:var(--ink);background:transparent;box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}
 .menu-btn{display:none;margin-left:auto;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:500 14px var(--f-ui);cursor:pointer}
 @media (max-width:820px){
   .menu-btn{display:inline-flex}
@@ -106,8 +107,7 @@ h1,h2,h3{text-wrap:balance}
 .shard figcaption b{display:block;font:700 12.5px/1.2 var(--f-display);letter-spacing:.06em}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--hero-bg) 0%,rgba(12,10,20,.94) 34%,rgba(12,10,20,.55) 52%,rgba(12,10,20,0) 70%),linear-gradient(0deg,rgba(12,10,20,.92) 0%,rgba(12,10,20,0) 38%)}
 .hero-inner{padding:clamp(24px,3.5vw,40px) clamp(22px,4.5vw,56px) 0;max-width:760px}
-.hero .eyebrow{color:var(--hero-gold);letter-spacing:.22em;display:flex;align-items:center;gap:10px}
-.hero .eyebrow::before{content:"";width:34px;height:1px;background:var(--hero-gold)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#1b1526;background:var(--hero-gold);letter-spacing:.08em;font-weight:600;font-size:12.5px;padding:5px 12px;border-radius:999px;margin-bottom:8px}
 .hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.1rem,3.9vw,3.25rem);line-height:1.06;letter-spacing:.01em;margin:6px 0 18px;background:linear-gradient(180deg,#ffffff 30%,#cbbcff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 30px rgba(155,130,255,.25)}
 .hero h1 em{font-style:normal;background:linear-gradient(180deg,#fff1c7 10%,var(--hero-gold) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{font-family:var(--f-body);font-size:1.15rem;line-height:1.55;max-width:46ch;margin:0 0 18px;color:var(--hero-muted)}
@@ -174,6 +174,8 @@ h1,h2,h3{text-wrap:balance}
 .tag{font:500 12px var(--f-mono);padding:3px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);cursor:pointer;text-align:left}
 .tag:hover{border-color:var(--accent)}
 .tag.novel{background:var(--novel-soft);border-color:var(--novel);color:var(--ink)}
+.tag.novel::before{content:"\2726\00a0";color:var(--novel)}
+.tag.novel[aria-pressed="true"]::before{color:inherit}
 .tag .n{color:var(--muted);margin-left:4px}
 .tag.novel .n{color:var(--novel)}
 .tag[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -263,8 +265,8 @@ dialog::backdrop{background:rgba(12,10,20,.6)}
   <div class="hero">
     <div class="shards" id="heroShards" aria-hidden="false"></div>
     <div class="hero-inner">
-    <p class="eyebrow">Unofficial Magic: The Gathering fan site</p>
-    <h1>The <em>most unusual</em> cards in Magic's newest set</h1>
+    <p class="eyebrow">Unofficial fan site · Magic: The Gathering</p>
+    <h1>Magic's <em>most unusual</em> new cards</h1>
     <p class="lead">A guide to Reality Fracture, the 280-card set released in October 2026.<span class="lead-more"> Browse every card, or see which ones do something Magic has rarely or never done, explained in plain words.</span></p>
     <p class="example" id="heroExample"></p>
     <div class="btn-row"><a class="btn hero-cta" href="#cards">Browse all <span id="fCards">280</span> cards</a></div>
