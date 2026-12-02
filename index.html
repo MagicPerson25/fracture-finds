@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!--
   CHANGE LOG
+  2026-12-02  Less small text on the main page (art credits to hover + About, entry-card labels removed, one-line intro); centered layout option.
   2026-12-02  Colorblind + fovea pass: red/green mana colors split by lightness, ✦ on rare tags, site identity at the first fixation point, quieter active-tab style.
   2026-11-18  Clarity pass (Hit/Miss and False Alarm tests): plain headline, fan-site label, one main button, live example, clearer nav names, price source, meta tags.
   2026-11-11  Redesign: fractured character-art banner, Cinzel display type, glass entry cards.
@@ -118,7 +119,18 @@ h1,h2,h3{text-wrap:balance}
 .hero .example b{color:var(--hero-gold);font-weight:600}
 .hero .btn.hero-cta{background:var(--hero-gold);border-color:var(--hero-gold);color:#1b1526;font-size:15px;padding:12px 20px}
 .hero .btn.hero-cta:hover{filter:brightness(1.08)}
-.goals-label{font:500 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--hero-muted);margin:0 0 10px}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.goal{justify-content:center;min-height:58px}
+.goal strong{font-size:17px}
+/* centered layout option */
+.hero--center{text-align:center;align-items:center}
+.hero--center .shards{right:-6%;left:-6%;width:auto}
+.hero--center::before{background:radial-gradient(ellipse 52% 62% at 50% 46%,rgba(12,10,20,.93) 0%,rgba(12,10,20,.86) 55%,rgba(12,10,20,.35) 100%),linear-gradient(0deg,rgba(12,10,20,.9) 0%,rgba(12,10,20,0) 35%)}
+.hero--center .hero-inner{margin:0 auto;display:flex;flex-direction:column;align-items:center;max-width:820px}
+.hero--center .lead,.hero--center .example{margin-left:auto;margin-right:auto}
+.hero--center .example{border-left:0;border-radius:10px}
+.hero--center .btn-row{justify-content:center}
+.hero--center .hero-bottom{width:100%;max-width:980px;margin:0 auto}
 @media (max-width:760px){.goal span,.lead-more{display:none}.hero .lead{font-size:1.02rem;margin-bottom:12px}.hero .example{font-size:.93rem;margin-bottom:14px}.hero h1{font-size:1.85rem;margin-bottom:12px}.goals{gap:8px}.goal{padding:10px 14px}.goal strong{font-size:15px}.hero-bottom{padding-top:14px}}
 .hero-bottom{padding:18px clamp(22px,4.5vw,56px) clamp(22px,4vw,40px)}
 @media (max-width:760px){
@@ -267,16 +279,15 @@ dialog::backdrop{background:rgba(12,10,20,.6)}
     <div class="hero-inner">
     <p class="eyebrow">Unofficial fan site · Magic: The Gathering</p>
     <h1>Magic's <em>most unusual</em> new cards</h1>
-    <p class="lead">A guide to Reality Fracture, the 280-card set released in October 2026.<span class="lead-more"> Browse every card, or see which ones do something Magic has rarely or never done, explained in plain words.</span></p>
+    <p class="lead">A plain-words guide to all 280 cards in Reality Fracture, the October 2026 set.</p>
     <p class="example" id="heroExample"></p>
     <div class="btn-row"><a class="btn hero-cta" href="#cards">Browse all <span id="fCards">280</span> cards</a></div>
     </div>
     <div class="hero-bottom">
-    <p class="goals-label">Or start with what you're here for</p>
     <ul class="goals">
-      <li><a class="goal" href="#themes"><small>Building a deck</small><strong>Browse by deck theme</strong><span>Find new cards for graveyard, counters, tokens and more.</span></a></li>
-      <li><a class="goal" href="#start"><small>Just curious</small><strong>Start with the strangest 8</strong><span>The cards with effects almost nothing else has.</span></a></li>
-      <li><a class="goal" href="#pairs"><small>Here for the characters</small><strong>See characters printed twice</strong><span>The "Echoed Pairs": familiar faces in two versions.</span></a></li>
+      <li><a class="goal" href="#themes" title="Find new cards for graveyard, counters, tokens and more"><strong>Browse by deck theme</strong></a></li>
+      <li><a class="goal" href="#start" title="The cards with effects almost nothing else has"><strong>Start with the strangest 8</strong></a></li>
+      <li><a class="goal" href="#pairs" title="The Echoed Pairs: familiar faces in two versions"><strong>See characters printed twice</strong></a></li>
     </ul>
     </div>
   </div>
@@ -383,6 +394,7 @@ dialog::backdrop{background:rgba(12,10,20,.6)}
     <p>Tags come from Scryfall Tagger, the community project that labels what each card does. The tags were captured on <span id="snapDate"></span>, together with how many cards in all of Magic carry each tag. Each tag adds points based on how rare it is: a tag no other card has adds about 18, one shared by 5 cards adds 11, one shared by 20 adds 5, and tags on 60 or more cards add nothing. Tags about names, art or cycles are left out. On the cards, the score is shown as "Slightly unusual", "Unusual" or "Very unusual", and Tagger's shorthand tag names are translated into plain English. New tags added on Tagger after that date won't show here until the snapshot is refreshed.</p>
     <h2>Links</h2>
     <p><a href="https://scryfall.com/sets/fra" target="_blank" rel="noopener">Reality Fracture on Scryfall</a> · <a href="https://tagger.scryfall.com/" target="_blank" rel="noopener">Scryfall Tagger</a> · <a href="https://magic.wizards.com/en/news/feature/reality-fracture-release-notes" target="_blank" rel="noopener">Official release notes</a></p>
+    <p id="artCredits"></p>
     <p>Card data and images courtesy of Scryfall. Magic: The Gathering and all card names and images are property of Wizards of the Coast. This page is not affiliated with or endorsed by Wizards of the Coast or Scryfall.</p>
   </div>
 </section>
@@ -571,9 +583,11 @@ const SNAP = /*SNAPSHOT*/{"date":"October 21, 2026","tags":["1mv-tutor-to-top","
     shardBox.innerHTML = HERO.map(h => {
       const x = byName[h.name]; if (!x) return '<figure class="shard"></figure>';
       const art = (x.c.image_uris && x.c.image_uris.art_crop) || (x.c.card_faces && x.c.card_faces[0].image_uris && x.c.card_faces[0].image_uris.art_crop) || "";
-      return '<figure class="shard"><button type="button" class="tile-btn" data-open="' + esc(x.num) + '" aria-label="Show ' + esc(x.name) + '" style="position:absolute;inset:0;border-radius:0;cursor:pointer"><img src="' + esc(art) + '" alt="' + esc(x.name) + ' artwork"></button>' +
-        '<figcaption><b>' + esc(h.label) + '</b>Art: ' + esc(x.c.artist || "") + '</figcaption></figure>';
+      return '<figure class="shard"><button type="button" class="tile-btn" data-open="' + esc(x.num) + '" aria-label="Show ' + esc(x.name) + '" title="' + esc(h.label) + ' · art by ' + esc(x.c.artist || "") + '" style="position:absolute;inset:0;border-radius:0;cursor:pointer"><img src="' + esc(art) + '" alt="' + esc(x.name) + ' artwork"></button>' +
+        '<figcaption class="sr-only">' + esc(h.label) + ', art by ' + esc(x.c.artist || "") + '</figcaption></figure>';
     }).join("");
+    const credits = HERO.map(h => byName[h.name] ? esc(h.label) + " (" + esc(byName[h.name].c.artist || "unknown") + ")" : "").filter(Boolean).join(", ");
+    if ($("artCredits")) $("artCredits").innerHTML = "Banner art: " + credits + ". Hover a banner panel to see its artist.";
   }
 
   /* ---------- spotlight ---------- */
