@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!--
   CHANGE LOG
+  2026-12-09  Memory pass: background figure, themes chunked into 3 groups, 5-item menu, 4 visible filters + More filters, lighter tiles and card details.
   2026-12-02  Less small text on the main page (art credits to hover + About, entry-card labels removed, one-line intro); centered layout option.
   2026-12-02  Colorblind + fovea pass: red/green mana colors split by lightness, ✦ on rare tags, site identity at the first fixation point, quieter active-tab style.
   2026-11-18  Clarity pass (Hit/Miss and False Alarm tests): plain headline, fan-site label, one main button, live example, clearer nav names, price source, meta tags.
@@ -119,6 +120,10 @@ h1,h2,h3{text-wrap:balance}
 .hero .example b{color:var(--hero-gold);font-weight:600}
 .hero .btn.hero-cta{background:var(--hero-gold);border-color:var(--hero-gold);color:#1b1526;font-size:15px;padding:12px 20px}
 .hero .btn.hero-cta:hover{filter:brightness(1.08)}
+.bg-figure{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg) no-repeat right -6vw top 64px / auto 112vh;opacity:.16;filter:saturate(.7);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 55%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 55%,#000 100%)}
+:root[data-theme="light"] .bg-figure{opacity:.08}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]) .bg-figure{opacity:.08} }
+@media (max-width:760px){.bg-figure{background-position:center top 64px;background-size:auto 80vh;opacity:.1;-webkit-mask-image:none;mask-image:none}}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .goal{justify-content:center;min-height:58px}
 .goal strong{font-size:17px}
@@ -162,7 +167,7 @@ h1,h2,h3{text-wrap:balance}
 .tile{display:flex;flex-direction:column;gap:8px;min-width:0}
 .tile-btn{display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:4.75% / 3.5%;line-height:0}
 .cardimg{display:block;width:100%;height:auto;aspect-ratio:488/680;max-width:100%;border-radius:4.75% / 3.5%;background:var(--surface-2);object-fit:cover;box-shadow:0 1px 2px rgba(0,0,0,.18),0 6px 18px rgba(28,26,43,.12)}
-@media (prefers-reduced-motion:no-preference){ .tile-btn .cardimg{transition:transform .18s ease} .tile-btn:hover .cardimg{transform:translateY(-3px) rotate(-.6deg)} }
+@media (prefers-reduced-motion:no-preference){ .tile-btn .cardimg{transition:transform .18s ease} .tile-btn:hover .cardimg{transform:translateY(-2px)} }
 .tile-meta{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font:500 12px var(--f-mono);color:var(--muted);padding:0 2px}
 .tile-name{font:600 14px/1.3 var(--f-ui);color:var(--ink);margin:0;padding:0 2px}
 .score{color:var(--novel);font:600 12px var(--f-mono);white-space:nowrap}
@@ -176,7 +181,10 @@ h1,h2,h3{text-wrap:balance}
 .goal small{font:500 11.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--hero-gold)}
 .goal strong{font:700 17px var(--f-display);letter-spacing:.03em;color:#fff}
 .goal span{font-family:var(--f-body);font-size:.98rem;color:var(--hero-muted)}
-.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin:0 0 36px}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:0 0 36px}
+.theme-group{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.theme-group h3{font:600 1.05rem var(--f-display);letter-spacing:.03em;margin:0 0 2px;color:var(--ink)}
+.theme-group .theme-btn{background:var(--bg)}
 .theme-btn{display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;color:var(--ink);font:600 15px var(--f-ui)}
 .theme-btn:hover{border-color:var(--accent)}
 .theme-btn .n{font:500 13px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -199,6 +207,12 @@ h1,h2,h3{text-wrap:balance}
 .field > label,.field > span{font:500 12px var(--f-mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .field input,.field select{font:15px var(--f-ui);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
 .field.grow{flex:1 1 220px}
+.more{align-self:flex-end;position:relative}
+.more summary{cursor:pointer;font:600 14px var(--f-ui);color:var(--accent);padding:9px 4px;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:" \25BE"}
+.more[open] summary::after{content:" \25B4"}
+.more-body{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;padding-top:6px}
 .check{display:flex;gap:8px;align-items:center;font:500 14px var(--f-ui);color:var(--ink);padding-bottom:9px;cursor:pointer}
 .colors{display:flex;gap:6px;flex-wrap:wrap}
 .color-btn{border:2px solid transparent;border-radius:50%;padding:2px;background:none;cursor:pointer;line-height:0}
@@ -248,6 +262,8 @@ dialog::backdrop{background:rgba(12,10,20,.6)}
 .face h3{font:600 14px var(--f-ui);margin:0 0 4px}
 .dlg h4{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
 .dlg-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:500;margin-top:16px}
+.more-tags{margin-top:10px}
+.more-tags summary{cursor:pointer;font:600 13px var(--f-ui);color:var(--accent);margin-bottom:8px}
 .legend{font-size:13px;color:var(--muted);margin:8px 0 0}
 @media (max-width:700px){.dlg{grid-template-columns:1fr}.dlg .imgcol{max-width:260px}}
 
@@ -256,6 +272,7 @@ dialog::backdrop{background:rgba(12,10,20,.6)}
 </style>
 </head>
 <body>
+<div class="bg-figure" id="bgFigure" aria-hidden="true"></div>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Fracture Finds, home">
@@ -303,17 +320,21 @@ dialog::backdrop{background:rgba(12,10,20,.6)}
   <div class="page-head">
     <p class="eyebrow">Card gallery</p>
     <h1>The whole set, filterable</h1>
-    <p>Click a card for its full text and every tag. Click a tag to filter; picking several shows cards that have all of them.</p>
+    <p>Search or filter, then click a card for its full text.</p>
   </div>
   <div class="toolbar">
     <div class="field grow"><label for="q">Search name, text or tag</label><input id="q" type="search" placeholder="e.g. empower jace, sacrifice, cast from exile" autocomplete="off"></div>
     <div class="field"><span>Color</span><div class="colors" id="colorBtns"></div></div>
     <div class="field"><label for="theme">Deck theme</label><select id="theme"><option value="">Any</option></select></div>
-    <div class="field"><label for="rarity">Rarity</label>
-      <select id="rarity"><option value="">Any</option><option value="mythic">Mythic</option><option value="rare">Rare</option><option value="uncommon">Uncommon</option><option value="common">Common</option></select></div>
     <div class="field"><label for="sort">Sort</label>
       <select id="sort"><option value="novel">Most novel</option><option value="num">Set order</option><option value="name">Name</option><option value="mv">Mana value</option></select></div>
-    <label class="check"><input type="checkbox" id="onlyNovel"> Only cards with a rare tag</label>
+    <details class="more" id="moreFilters"><summary>More filters</summary>
+      <div class="more-body">
+        <div class="field"><label for="rarity">Rarity</label>
+          <select id="rarity"><option value="">Any</option><option value="mythic">Mythic</option><option value="rare">Rare</option><option value="uncommon">Uncommon</option><option value="common">Common</option></select></div>
+        <label class="check"><input type="checkbox" id="onlyNovel"> Only cards with a rare effect</label>
+      </div>
+    </details>
   </div>
   <div class="status" id="status" aria-live="polite"></div>
   <div class="grid" id="galleryGrid"></div>
@@ -386,7 +407,7 @@ dialog::backdrop{background:rgba(12,10,20,.6)}
   </article>
 </section>
 
-<section data-page="about" data-title="About">
+<section data-page="about" data-title="About" data-nav="footer">
   <div class="page-head"><p class="eyebrow">About this site</p><h1>Sources and notes</h1></div>
   <div class="prose">
     <p>Fracture Finds is an unofficial fan showcase of Reality Fracture. Card names, text, images and prices load live from the Scryfall API each time you open the page, so they always match Scryfall.</p>
@@ -405,7 +426,7 @@ dialog::backdrop{background:rgba(12,10,20,.6)}
   <div class="dlg" id="dlgBody"></div>
 </dialog>
 
-<footer class="site-footer"><div class="wrap"><p>Unofficial fan page. Card data and images from Scryfall, tags from Scryfall Tagger. Magic: The Gathering © Wizards of the Coast.</p></div></footer>
+<footer class="site-footer"><div class="wrap"><p><a href="#about">About &amp; sources</a> · Unofficial fan page. Card data and images from Scryfall, tags from Scryfall Tagger. Magic: The Gathering © Wizards of the Coast.</p></div></footer>
 
 <script>
 /* =====================================================================
@@ -425,7 +446,7 @@ const SNAP = /*SNAPSHOT*/{"date":"October 21, 2026","tags":["1mv-tutor-to-top","
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
   /* ---------- routing ---------- */
-  pages.forEach(p => { const li = document.createElement("li"), a = document.createElement("a"); a.href = "#" + p.dataset.page; a.textContent = p.dataset.title; li.appendChild(a); navList.appendChild(li); });
+  pages.filter(p => p.dataset.nav !== "footer").forEach(p => { const li = document.createElement("li"), a = document.createElement("a"); a.href = "#" + p.dataset.page; a.textContent = p.dataset.title; li.appendChild(a); navList.appendChild(li); });
   function setMenu(open){ nav.dataset.open = open ? "true" : "false"; menuBtn.setAttribute("aria-expanded", String(open)); menuBtn.textContent = open ? "Close" : "Menu"; }
   menuBtn.addEventListener("click", () => setMenu(nav.dataset.open !== "true"));
   function route(){
@@ -499,16 +520,16 @@ const SNAP = /*SNAPSHOT*/{"date":"October 21, 2026","tags":["1mv-tutor-to-top","
 
   /* Deck themes: the strategies players say they evaluate new cards against. */
   const THEMES = [
-    {id:"walkers", name:"Planeswalkers & Jace", tags:["synergy-planeswalker","synergy-pw-jace","gives loyalty ability","four loyalty abilities","instant loyalty ability","cost-reducer-planeswalker","reanimate-planeswalker","flicker-planeswalker","protects-planeswalker","planeswalkerfall","sneak-planeswalker","tutor-planeswalker","theft-planeswalker","sacrifice outlet-planeswalker"], text:/empower jace/},
-    {id:"graveyard", name:"Graveyard", tags:["cards in graveyard matter","card types in graveyard matter","castable from graveyard","graveyard fuel","graveyard fuel-creature","reanimate-creature","reanimate-nonland","reanimate-self","mill-self","gives flashback","synergy-graveyard-cast","trigger from graveyard","activate from graveyard","threshold","synergy-mill","regrowth-creature","regrowth-permanent","regrowth-legendary","tutor-to-graveyard","mass reanimation"]},
-    {id:"counters", name:"+1/+1 counters", tags:["pp counters matter","gives pp counters","gives pp counters to all","repeatable pp counters","counter increaser","counters matter","gains pp counters","counter fuel-pp","pseudo-proliferate","repeatable proliferate"]},
-    {id:"artifacts", name:"Artifacts & Heartwood", tags:["artifact count matters","synergy-artifact","synergy-artifact-creature","repeatable artifact tokens","tap fuel-artifact","sacrifice outlet-artifact"], text:/heartwood/},
-    {id:"tokens", name:"Tokens & go wide", tags:["synergy-token","synergy-token-creature","repeatable creature tokens","multiple bodies","token replacer","creature count matters","overrun","synergy-1/1","young pyromancer ability"]},
-    {id:"lifegain", name:"Lifegain", tags:["lifegain","lifegain matters","repeatable lifegain","soul warden ability","pridemate","drain life"]},
-    {id:"spells", name:"Instants & sorceries", tags:["synergy-instant","synergy-sorcery","synergy-noncreature","prowess-like","copy-spell","copy-instant","copy-sorcery","cost-reducer-noncreature","gives split second","recursion-instant","recursion-sorcery"]},
-    {id:"scry", name:"Scry & surveil", tags:["synergy-scry","synergy-surveil","repeatable surveil"]},
-    {id:"lands", name:"Lands & landfall", tags:["landfall","land count matters","plainsfall","forestfall","mountainfall","play additional land","reanimate-land","sacrifice outlet-land"]},
-    {id:"sacrifice", name:"Sacrifice & death", tags:["sacrifice outlet-creature","free sacrifice outlet","repeatable sacrifice outlet","blood artist ability","morbid","death trigger","martyr"]}
+    {id:"walkers", group:"Spells & planeswalkers", name:"Planeswalkers & Jace", tags:["synergy-planeswalker","synergy-pw-jace","gives loyalty ability","four loyalty abilities","instant loyalty ability","cost-reducer-planeswalker","reanimate-planeswalker","flicker-planeswalker","protects-planeswalker","planeswalkerfall","sneak-planeswalker","tutor-planeswalker","theft-planeswalker","sacrifice outlet-planeswalker"], text:/empower jace/},
+    {id:"graveyard", group:"Life, death & graveyard", name:"Graveyard", tags:["cards in graveyard matter","card types in graveyard matter","castable from graveyard","graveyard fuel","graveyard fuel-creature","reanimate-creature","reanimate-nonland","reanimate-self","mill-self","gives flashback","synergy-graveyard-cast","trigger from graveyard","activate from graveyard","threshold","synergy-mill","regrowth-creature","regrowth-permanent","regrowth-legendary","tutor-to-graveyard","mass reanimation"]},
+    {id:"counters", group:"Your board", name:"+1/+1 counters", tags:["pp counters matter","gives pp counters","gives pp counters to all","repeatable pp counters","counter increaser","counters matter","gains pp counters","counter fuel-pp","pseudo-proliferate","repeatable proliferate"]},
+    {id:"artifacts", group:"Your board", name:"Artifacts & Heartwood", tags:["artifact count matters","synergy-artifact","synergy-artifact-creature","repeatable artifact tokens","tap fuel-artifact","sacrifice outlet-artifact"], text:/heartwood/},
+    {id:"tokens", group:"Your board", name:"Tokens & go wide", tags:["synergy-token","synergy-token-creature","repeatable creature tokens","multiple bodies","token replacer","creature count matters","overrun","synergy-1/1","young pyromancer ability"]},
+    {id:"lifegain", group:"Life, death & graveyard", name:"Lifegain", tags:["lifegain","lifegain matters","repeatable lifegain","soul warden ability","pridemate","drain life"]},
+    {id:"spells", group:"Spells & planeswalkers", name:"Instants & sorceries", tags:["synergy-instant","synergy-sorcery","synergy-noncreature","prowess-like","copy-spell","copy-instant","copy-sorcery","cost-reducer-noncreature","gives split second","recursion-instant","recursion-sorcery"]},
+    {id:"scry", group:"Spells & planeswalkers", name:"Scry & surveil", tags:["synergy-scry","synergy-surveil","repeatable surveil"]},
+    {id:"lands", group:"Your board", name:"Lands & landfall", tags:["landfall","land count matters","plainsfall","forestfall","mountainfall","play additional land","reanimate-land","sacrifice outlet-land"]},
+    {id:"sacrifice", group:"Life, death & graveyard", name:"Sacrifice & death", tags:["sacrifice outlet-creature","free sacrifice outlet","repeatable sacrifice outlet","blood artist ability","morbid","death trigger","martyr"]}
   ];
   const inTheme = (x, th) => th.tags.some(t => x.tags.includes(t)) || (th.text ? th.text.test(oracleOf(x.c).toLowerCase()) : false);
   function tierOf(score){ return score >= 40 ? "Very unusual" : score >= 20 ? "Unusual" : score > 0 ? "Slightly unusual" : ""; }
@@ -562,10 +583,7 @@ const SNAP = /*SNAPSHOT*/{"date":"October 21, 2026","tags":["1mv-tutor-to-top","
     return '<div class="tile">' +
       '<button type="button" class="tile-btn" data-open="' + esc(x.num) + '" aria-label="Show details for ' + esc(x.name) + '">' +
         '<img class="cardimg" src="' + esc(imgOf(x.c)) + '" alt="' + esc(x.name) + '" loading="lazy" width="488" height="680"></button>' +
-      (opts.compact ? '' :
-        '<div class="tile-meta"><span>#' + esc(x.num) + ' · ' + esc(x.c.rarity) + '</span>' + (x.score ? '<span class="score" title="Novelty score ' + x.score + '">' + tierOf(x.score) + '</span>' : '') + '</div>' +
-        whyHTML(x) +
-        (show.length ? '<div class="tags">' + show.map(t => tagChip(t)).join("") + '</div>' : '')) +
+      (opts.compact ? '' : whyHTML(x)) +
     '</div>';
   }
 
@@ -586,15 +604,19 @@ const SNAP = /*SNAPSHOT*/{"date":"October 21, 2026","tags":["1mv-tutor-to-top","
       return '<figure class="shard"><button type="button" class="tile-btn" data-open="' + esc(x.num) + '" aria-label="Show ' + esc(x.name) + '" title="' + esc(h.label) + ' · art by ' + esc(x.c.artist || "") + '" style="position:absolute;inset:0;border-radius:0;cursor:pointer"><img src="' + esc(art) + '" alt="' + esc(x.name) + ' artwork"></button>' +
         '<figcaption class="sr-only">' + esc(h.label) + ', art by ' + esc(x.c.artist || "") + '</figcaption></figure>';
     }).join("");
+    const fig = byName["The Theorist, Jace Beleren"];
+    if (fig){ const u = fig.c.image_uris ? fig.c.image_uris.art_crop : ""; if (u) $("bgFigure").style.backgroundImage = 'url("' + u + '")'; }
     const credits = HERO.map(h => byName[h.name] ? esc(h.label) + " (" + esc(byName[h.name].c.artist || "unknown") + ")" : "").filter(Boolean).join(", ");
-    if ($("artCredits")) $("artCredits").innerHTML = "Banner art: " + credits + ". Hover a banner panel to see its artist.";
+    if ($("artCredits")) $("artCredits").innerHTML = "Banner art: " + credits + ". Page background: The Theorist, Jace Beleren (" + esc(fig ? fig.c.artist : "") + "). Hover a banner panel to see its artist.";
   }
 
   /* ---------- spotlight ---------- */
   function renderSpotlight(){
     const top = CARDS.slice().sort((a,b) => b.score - a.score || a.num.localeCompare(b.num, undefined, {numeric:true})).slice(0, 8);
-    $("themeGrid").innerHTML = THEMES.map(th => '<button type="button" class="theme-btn" data-theme="' + th.id + '">' + esc(th.name) + '<span class="n">' + CARDS.filter(x => inTheme(x, th)).length + ' cards</span></button>').join("");
-    $("theme").innerHTML = '<option value="">Any</option>' + THEMES.map(th => '<option value="' + th.id + '">' + esc(th.name) + '</option>').join("");
+    const GROUPS = ["Your board", "Spells & planeswalkers", "Life, death & graveyard"];
+    $("themeGrid").innerHTML = GROUPS.map(g => '<div class="theme-group"><h3>' + esc(g) + '</h3>' +
+      THEMES.filter(th => th.group === g).map(th => '<button type="button" class="theme-btn" data-theme="' + th.id + '">' + esc(th.name) + '<span class="n">' + CARDS.filter(x => inTheme(x, th)).length + '</span></button>').join("") + '</div>').join("");
+    $("theme").innerHTML = '<option value="">Any</option>' + GROUPS.map(g => '<optgroup label="' + esc(g) + '">' + THEMES.filter(th => th.group === g).map(th => '<option value="' + th.id + '">' + esc(th.name) + '</option>').join("") + '</optgroup>').join("");
     $("spotlightGrid").innerHTML = top.map(x => tileHTML(x)).join("");
     const setTags = new Set(CARDS.flatMap(x => x.tags));
     $("fCards").textContent = CARDS.length;
@@ -706,8 +728,13 @@ const SNAP = /*SNAPSHOT*/{"date":"October 21, 2026","tags":["1mv-tutor-to-top","
         (faces.length > 1 ? '<p class="type">' + esc(f.type_line) + '</p>' : '') +
         '<p class="oracle">' + pips(f.oracle_text || "") + '</p>' +
         (f.power != null ? '<p class="type">' + esc(f.power) + '/' + esc(f.toughness) + '</p>' : f.loyalty != null ? '<p class="type">Loyalty ' + esc(f.loyalty) + '</p>' : '') + '</div>').join("") +
-      '<h4>What it does, by Tagger tag (' + x.tags.length + ')</h4>' +
-      (sorted.length ? '<div class="tags">' + sorted.map(t => tagChip(t)).join("") + '</div><p class="legend">Number = cards in all of Magic with that effect. Highlighted = 20 or fewer. Hover a tag to see its Tagger name; click to filter the gallery.</p>' : '<p class="legend">No Tagger tags yet.</p>') +
+      (function(){
+        const rare = sorted.filter(isNovel), rest = sorted.filter(t => !isNovel(t));
+        let h = '';
+        if (rare.length) h += '<h4>Rare effects</h4><div class="tags">' + rare.map(t => tagChip(t)).join("") + '</div>';
+        if (rest.length) h += '<details class="more-tags"' + (rare.length ? '' : ' open') + '><summary>' + (rare.length ? 'Show ' + rest.length + ' common effects' : 'Effects (' + rest.length + ')') + '</summary><div class="tags">' + rest.map(t => tagChip(t)).join("") + '</div></details>';
+        return h ? h + '<p class="legend">Number = cards in all of Magic with that effect.</p>' : '<p class="legend">No Tagger tags yet.</p>';
+      })() +
       '<div class="dlg-links"><a href="' + esc(c.scryfall_uri) + '" target="_blank" rel="noopener">Open on Scryfall ↗</a><a href="https://tagger.scryfall.com/card/' + SET + '/' + esc(x.num) + '" target="_blank" rel="noopener">Open on Tagger ↗</a></div></div>';
     if (typeof dlg.showModal === "function"){ if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
     $("dlgClose").focus();
